@@ -1,0 +1,26 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	receive_input(receive_input)
+	extract_text(extract_text)
+	check_quality(check_quality)
+	expiry_check(expiry_check)
+	summarize_text(summarize_text)
+	build_response(build_response)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> receive_input;
+	check_quality -.-> build_response;
+	check_quality -.-> expiry_check;
+	check_quality -.-> extract_text;
+	expiry_check --> summarize_text;
+	extract_text --> check_quality;
+	receive_input --> extract_text;
+	summarize_text --> build_response;
+	build_response --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
