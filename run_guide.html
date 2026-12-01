@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دليل تشغيل مشروع رفيق (Rafiq LangGraph)</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #f3f4f6; margin: 0; padding: 24px; color: #1f2937; }
+    .container { max-width: 760px; margin: 0 auto; background: #fff; border-radius: 14px; padding: 28px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+    h1 { margin-top: 0; color: #111827; font-size: 1.6rem; }
+    h2 { margin-top: 24px; font-size: 1.15rem; color: #1e40af; border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; }
+    p { line-height: 1.7; }
+    .cmd-box { position: relative; background: #111827; color: #f9fafb; padding: 14px 16px; border-radius: 8px; font-family: Consolas, monospace; direction: ltr; text-align: left; overflow-x: auto; margin: 10px 0; }
+    .copy-btn { position: absolute; top: 8px; right: 8px; background: #374151; color: #fff; border: none; border-radius: 6px; padding: 4px 10px; cursor: pointer; font-size: 0.8rem; }
+    .copy-btn:hover { background: #4b5563; }
+    .note { background: #eff6ff; border-right: 4px solid #2563eb; padding: 12px 14px; border-radius: 6px; margin: 14px 0; }
+    a { color: #2563eb; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>دليل تشغيل مشروع رفيق (Rafiq - LangGraph)</h1>
+    <p>اتبع الخطوات دي بالترتيب جوه PowerShell لتشغيل المشروع واختباره.</p>
+
+    <h2>1. الدخول لمجلد المشروع</h2>
+    <div class="cmd-box">
+      <button class="copy-btn" onclick="copyCmd(this)">نسخ</button>
+      <code>cd d:\Ahmed\projects\Rafiq\rafiq-langgraph-workflow</code>
+    </div>
+
+    <h2>2. تثبيت المكتبات المطلوبة (أول مرة بس)</h2>
+    <div class="cmd-box">
+      <button class="copy-btn" onclick="copyCmd(this)">نسخ</button>
+      <code>pip install -r requirements.txt</code>
+    </div>
+
+    <h2>3. تشغيل الاختبارات للتأكد إن الكود سليم</h2>
+    <div class="cmd-box">
+      <button class="copy-btn" onclick="copyCmd(this)">نسخ</button>
+      <code>python -m pytest -v</code>
+    </div>
+
+    <h2>4. تشغيل السيرفر وفتح الواجهة</h2>
+    <div class="cmd-box">
+      <button class="copy-btn" onclick="copyCmd(this)">نسخ</button>
+      <code>uvicorn main:app --host 127.0.0.1 --port 8000</code>
+    </div>
+    <p>بعد ما السيرفر يشتغل، افتح المتصفح على: <a href="http://127.0.0.1:8000" target="_blank">http://127.0.0.1:8000</a></p>
+
+    <div class="note">
+      <strong>ملاحظة مهمة عن وضع التشغيل (.env):</strong><br />
+      - <code>MOCK_MODE=true</code>: بيشغّل الديمو أوفلاين ببيانات جاهزة (Coca Cola Zero, Pepsi, Nutella) ومضمون 100%.<br />
+      - <code>MOCK_MODE=false</code>: بيكلم Open Food Facts مباشرة (ممكن يرجّع 503 لو السيرفر عليه ضغط).
+    </div>
+
+    <h2>5. تصدير رسمة الـ Workflow (اختياري)</h2>
+    <div class="cmd-box">
+      <button class="copy-btn" onclick="copyCmd(this)">نسخ</button>
+      <code>python export_graph.py</code>
+    </div>
+  </div>
+
+  <script>
+    function copyCmd(btn) {
+      const code = btn.parentElement.querySelector('code').textContent;
+      navigator.clipboard.writeText(code);
+      btn.textContent = 'اتنسخ!';
+      setTimeout(() => { btn.textContent = 'نسخ'; }, 1500);
+    }
+  </script>
+</body>
+</html>

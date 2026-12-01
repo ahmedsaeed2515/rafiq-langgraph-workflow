@@ -1,0 +1,27 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	validate_input(validate_input)
+	search_api(search_api)
+	select_best_match(select_best_match)
+	check_health_profile(check_health_profile)
+	compose_spoken_reply(compose_spoken_reply)
+	build_response(build_response)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> validate_input;
+	check_health_profile --> compose_spoken_reply;
+	compose_spoken_reply --> build_response;
+	search_api -.-> compose_spoken_reply;
+	search_api -.-> select_best_match;
+	select_best_match -.-> check_health_profile;
+	select_best_match -.-> compose_spoken_reply;
+	validate_input -.-> compose_spoken_reply;
+	validate_input -.-> search_api;
+	build_response --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
